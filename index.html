@@ -51,11 +51,11 @@ nav.main a:hover{color:var(--t1)}
 .btn.sm{height:36px;padding:0 14px;font-size:14px}
 
 /* 1 · la fenêtre */
-.win{position:relative;height:300vh}
+.win{position:relative;height:520vh}
 .wstick{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
 .scene{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform-origin:50% 30%;will-change:transform}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,20,0) 45%,rgba(13,16,20,.6))}
+.scene img.x{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform-origin:50% 30%;will-change:transform}
+.scene .noafter{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,20,0) 45%,rgba(13,16,20,.6))}
 .wlabel{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 120px));text-align:center;font:400 13px var(--mono);color:var(--t2);white-space:nowrap}
 .wlabel b{display:block;font:400 28px/1.2 var(--disp);color:var(--t1);margin-bottom:6px}
 .wtext{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));bottom:14%;max-width:720px;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
@@ -66,6 +66,17 @@ h1{font:400 clamp(56px,9vw,136px)/.92 var(--disp);letter-spacing:-.02em}
 h1 span{display:block}
 .wtext p.l{font-size:18px;color:var(--t2);margin:20px 0 28px;max-width:34em}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+.scene{background:#0d1014 center/cover no-repeat}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sq{position:absolute;inset:0;clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
+.sq::after{content:"";position:absolute;inset:var(--sqi,50% 50%);border:1.5px solid rgba(244,239,230,.9);pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,20,.45),rgba(13,16,20,0) 28%,rgba(13,16,20,0) 50%,rgba(13,16,20,.72));pointer-events:none}
+.stop{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));top:96px;margin:0;font:400 clamp(28px,3.4vw,44px)/1.05 var(--disp);color:var(--t1);opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.stop span{display:block;font-size:13px;color:var(--t2);margin-bottom:10px;letter-spacing:0}
+.wbar{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:120px;height:2px;background:rgba(244,239,230,.2)}
+.wbar i{display:block;height:100%;width:100%;background:var(--paper);transform-origin:0 50%;transform:scaleX(0)}
+.sq.full::after{display:none}
 .whint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:var(--t3)}
 
 /* sections */
@@ -221,7 +232,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   nav.main{display:none}
   .bar .btn{margin-left:auto}
   .logo small{display:none}
-  .win{height:260vh}
+  .win{height:460vh}
+  .stop{left:20px;top:84px}
   .wtext{left:20px;right:20px;bottom:10%}
   .wtext p.l{font-size:16px}
   h1{font-size:56px}
@@ -267,17 +279,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </header>
 
 <main id="top">
-<section class="win" id="fenetre" aria-label="Ici, tout est carré">
+<section class="win" id="fenetre" aria-label="Entrer au Carré">
   <div class="wstick">
-    <div class="scene" id="scene"><img id="mer" src="img/mer.jpg" width="2000" height="1600" alt="Coucher de soleil sur la mer à Dakar, des pirogues sur l'horizon"></div>
+    <div class="scene" id="scene" style="background-image:url(img/walk/poster.jpg)">
+      <canvas id="walkA" aria-hidden="true"></canvas>
+      <div class="sq" id="sq"><canvas id="walkB" aria-hidden="true"></canvas></div>
+      <div class="shade"></div>
+    </div>
     <div class="wlabel" id="wlabel"><b>le carré</b>Corniche des Almadies · Dakar</div>
+    <p class="stop" id="stop1"><span class="mono">01</span>La terrasse</p>
+    <p class="stop" id="stop2"><span class="mono">02</span>Le bord de l'océan</p>
     <div class="wtext" id="wtext">
       <div class="st"><span class="dot" id="dot"></span><span id="status">…</span></div>
       <h1 id="h1"><span>Ici, tout</span><span>est carré.</span></h1>
       <p class="l" id="lead">Restaurant et bar à cocktails face à l'Atlantique, sur la Corniche des Almadies. Du brunch du week-end au dernier verre, à 4h.</p>
       <div class="acts"><a class="btn w" href="#reserver">Réserver une table</a><a class="btn g" href="#as">Voir le carré d'as</a></div>
     </div>
-    <div class="whint" id="whint">Faites défiler, la fenêtre s'ouvre</div>
+    <div class="wbar" aria-hidden="true"><i id="wbar"></i></div>
+    <div class="whint" id="whint">Faites défiler pour entrer</div>
   </div>
 </section>
 
@@ -402,21 +421,44 @@ const NIGHT=mins>=23*60||mins<6*60;
 // status
 let open=false,ch=0;if(mins>=660){open=true;ch=closeAt(day);}else{const pd=(day+6)%7;if(mins<closeAt(pd)*60){open=true;ch=closeAt(pd);}}
 $('#dot').className='dot'+(open?'':' off');$('#status').textContent=(open?'Ouvert · ferme à 0'+ch+':00':'Fermé · ouvre à 11:00')+' · coucher du soleil '+fmt(S.set);
-if(NIGHT){$('#nightTag').textContent='de nuit';$('#h1').innerHTML='<span>La nuit aussi,</span><span>tout est carré.</span>';$('#lead').textContent="Cocktails maison, musique et chicha face à l'océan, jusqu'à 4h. Le Carré de nuit vous attend sur la Corniche des Almadies.";}
+if(NIGHT){$('#nightTag').textContent='de nuit';$('#lead').textContent="Cocktails maison, musique et chicha face à l'océan, jusqu'à 4h. Le Carré de nuit vous attend sur la Corniche des Almadies.";}
 
-/* ---------- 1 · la fenêtre : la vraie mer dans un carré qui s'ouvre ---------- */
-const scene=$('#scene'),mer=$('#mer');if(NIGHT){mer.src='img/mer-nuit.jpg';mer.alt='La mer à Dakar à la nuit tombante';}
-let W=0,H=0;const size=()=>{W=scene.clientWidth;H=scene.clientHeight;};size();addEventListener('resize',size);
-const win=$('#fenetre'),wtext=$('#wtext'),wlabel=$('#wlabel'),whint=$('#whint');
+/* ---------- 1 · walk-in : on entre sur la terrasse, puis un carré s'ouvre sur l'océan ---------- */
+const scene=$('#scene'),cA=$('#walkA'),cB=$('#walkB'),sq=$('#sq'),xA=cA.getContext('2d'),xB=cB.getContext('2d');
+const win=$('#fenetre'),wtext=$('#wtext'),wlabel=$('#wlabel'),whint=$('#whint'),stop1=$('#stop1'),stop2=$('#stop2'),wbar=$('#wbar');
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function prog(el){const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,el.offsetHeight-innerHeight),0,1);}
-function winFrame(t){
-  const p=RM?1:prog(win),o=ease(seg(p,.05,.62));
-  const s0=Math.min(W,H)*.22,s=s0+(Math.hypot(W,H)-s0)*o;const ti=Math.max(0,(H-s)/2),li=Math.max(0,(W-s)/2);
-  scene.style.clipPath=`inset(${ti}px ${li}px ${ti}px ${li}px)`;
-  mer.style.transform=`scale(${1.35-.35*o})`;
-  wlabel.style.opacity=1-seg(p,.04,.2);wlabel.style.transform=`translate(-50%,calc(-50% + ${s0/2+56}px))`;
-  const to=seg(p,.5,.75);wtext.style.opacity=to;wtext.style.transform=`translateY(${(1-to)*24}px)`;whint.style.opacity=1-seg(p,0,.06);
+const MOB=Math.min(innerWidth,innerHeight)<820,STEP=MOB?2:1,CUT=94,TOTAL=192;
+const fA=[],fB=[];for(let i=1;i<=CUT;i+=STEP)fA.push(i);for(let i=CUT+1;i<=TOTAL;i+=STEP)fB.push(i);
+const imgs={};const src=n=>'img/walk/'+String(n).padStart(3,'0')+'.webp';
+function load(n){if(imgs[n])return imgs[n];const im=new Image();im.decoding='async';im.src=src(n);imgs[n]=im;return im;}
+// load in an order that fills the walk quickly: every 8th, then every 4th, then all
+[8,4,2,1].forEach(k=>{fA.concat(fB).forEach((n,i)=>{if(i%k===0)load(n);});});
+let W=0,H=0,DPR=1,last='';function size(){DPR=Math.min(devicePixelRatio||1,1.5);W=scene.clientWidth;H=scene.clientHeight;[cA,cB].forEach(c=>{c.width=W*DPR;c.height=H*DPR;});last='';}
+size();addEventListener('resize',size);
+function ready(n){const im=imgs[n];return im&&im.complete&&im.naturalWidth;}
+function near(list,i){for(let d=0;d<list.length;d++){if(list[i-d]&&ready(list[i-d]))return list[i-d];if(list[i+d]&&ready(list[i+d]))return list[i+d];}return 0;}
+function cover(x,im,a,zoom){const iw=im.naturalWidth,ih=im.naturalHeight,cw=W*DPR,ch=H*DPR,s=Math.max(cw/iw,ch/ih)*zoom;const w=iw*s,h=ih*s;x.globalAlpha=a;x.drawImage(im,(cw-w)/2,(ch-h)*.45,w,h);}
+function drawFilm(x,list,t,zoom){const f=t*(list.length-1),i=Math.floor(f),k=f-i;const a=near(list,i);if(!a)return false;
+  x.globalAlpha=1;cover(x,imgs[a],1,zoom);const b=list[i+1];if(k>.02&&b&&ready(b))cover(x,imgs[b],k,zoom);x.globalAlpha=1;return true;}
+function winFrame(){
+  const p=RM?1:prog(win);
+  const tA=seg(p,0,.44),o=ease(seg(p,.4,.6)),tB=seg(p,.44,.9);
+  const key=[tA,o,tB,W,H].map(v=>v.toFixed(4)).join();
+  if(key!==last){last=key;
+    if(o<1&&drawFilm(xA,fA,tA,1+.04*o))scene.style.backgroundImage='none';
+    if(o>0)drawFilm(xB,fB,tB,1.12-.12*o);
+    const s=Math.min(W,H)*.18+(Math.hypot(W,H)-Math.min(W,H)*.18)*o,ti=Math.max(0,(H-s)/2),li=Math.max(0,(W-s)/2);
+    sq.style.clipPath=o<=0?'inset(50% 50% 50% 50%)':`inset(${ti}px ${li}px ${ti}px ${li}px)`;
+    sq.style.setProperty('--sqi',`${ti}px ${li}px`);sq.style.opacity=1;
+    sq.classList.toggle('full',o>=1);
+  }
+  wlabel.style.opacity=1-seg(p,.02,.1);wlabel.style.transform='translate(-50%,-50%)';
+  whint.style.opacity=1-seg(p,0,.05);
+  const s1=seg(p,.08,.16)*(1-seg(p,.32,.4));stop1.style.opacity=s1;stop1.style.transform=`translateY(${(1-seg(p,.08,.16))*16}px)`;
+  const s2=seg(p,.6,.66)*(1-seg(p,.74,.8));stop2.style.opacity=s2;stop2.style.transform=`translateY(${(1-seg(p,.6,.66))*16}px)`;
+  const to=seg(p,.8,.92);wtext.style.opacity=to;wtext.style.transform=`translateY(${(1-to)*24}px)`;wtext.style.pointerEvents=to>.5?'auto':'none';
+  wbar.style.transform=`scaleX(${seg(p,0,.92)})`;
 }
 /* ---------- 2 · le carré d'as ---------- */
 const ACES=[
