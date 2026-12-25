@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Carré — Ici, tout est carré · Corniche des Almadies</title>
+<meta name="description" content="Le Carré, restaurant et bar à cocktails face à l'Atlantique sur la Corniche des Almadies. Brunch, coucher de soleil, dîner et nuits jusqu'à 4h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1014;--ink2:#1a1f26;--paper:#f4efe6;--paper2:#e9e2d5;
+  --t1:#f4efe6;--t2:rgba(244,239,230,.72);--t3:rgba(244,239,230,.48);
+  --d1:#14181d;--d2:#4b525a;--d3:#80868c;
+  --line:rgba(244,239,230,.12);--dline:rgba(20,24,29,.12);
+  --red:#b3262b;--red2:#93191e;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --disp:"Gloock",Georgia,"Times New Roman",serif;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--t1);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.demo{background:#000;color:#cfc8bc;font-size:13px;text-align:center;padding:8px 16px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(13,16,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 24px/1 var(--disp)}
+.logo i{width:14px;height:14px;border:2px solid currentColor;display:block}
+.logo small{font:400 12px var(--mono);color:var(--t3);margin-left:4px}
+nav.main{display:flex;gap:24px;margin-left:auto}
+nav.main a{text-decoration:none;font-size:15px;color:var(--t2);transition:color .15s var(--ease)}
+nav.main a:hover{color:var(--t1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;border:1px solid transparent;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease),color .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.w{background:var(--paper);color:var(--d1)}
+.btn.w:hover{background:#fff}
+.btn.g{border-color:rgba(244,239,230,.35)}
+.btn.g:hover{background:rgba(244,239,230,.08)}
+.btn.r{background:var(--red);color:#fff}
+.btn.r:hover{background:var(--red2)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}
+
+/* 1 · la fenêtre */
+.win{position:relative;height:300vh}
+.wstick{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform-origin:50% 30%;will-change:transform}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,20,0) 45%,rgba(13,16,20,.6))}
+.wlabel{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 120px));text-align:center;font:400 13px var(--mono);color:var(--t2);white-space:nowrap}
+.wlabel b{display:block;font:400 28px/1.2 var(--disp);color:var(--t1);margin-bottom:6px}
+.wtext{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));bottom:14%;max-width:720px;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.wtext .st{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);margin-bottom:16px}
+.dot{width:8px;height:8px;background:#5fbf86;display:inline-block}
+.dot.off{background:#e07a5f}
+h1{font:400 clamp(56px,9vw,136px)/.92 var(--disp);letter-spacing:-.02em}
+h1 span{display:block}
+.wtext p.l{font-size:18px;color:var(--t2);margin:20px 0 28px;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.whint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:var(--t3)}
+
+/* sections */
+section{scroll-margin-top:72px}
+.kick{font:500 13px var(--mono);color:var(--t3);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:10px;height:10px;border:1.5px solid currentColor}
+h2{font:400 clamp(40px,5.4vw,76px)/1 var(--disp);letter-spacing:-.015em;margin-bottom:20px}
+.sub{color:var(--t2);max-width:34em;font-size:17px}
+
+/* 2 · le carré d'as */
+.aces{position:relative;height:420vh;background:#0f1a17}
+.astick{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.ahead{padding:40px 0 0}
+.ahead .wrap{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.ahead .wrap>*{min-width:0}
+.ahead h2{margin:0}
+.astate{font:400 14px var(--mono);color:var(--t2);text-align:right;min-width:220px}
+.astate b{display:block;font:400 28px var(--disp);color:var(--t1)}
+.table{position:relative;perspective:1600px;--cw:min(19vw,30vh)}
+.deck{position:absolute;left:50%;top:6%;width:var(--cw);aspect-ratio:5/7;margin-left:calc(var(--cw)/-2)}
+.deck i{position:absolute;inset:0;border-radius:12px;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card{position:absolute;left:50%;top:6%;width:var(--cw);aspect-ratio:5/7;margin-left:calc(var(--cw)/-2);transform-style:preserve-3d;will-change:transform;cursor:pointer}
+.face,.back{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 40px rgba(0,0,0,.4)}
+.back{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.09) 10px 12px),var(--red);border:6px solid var(--paper)}
+.back::after{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:2px solid var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
+.face{background:var(--paper);color:var(--d1);transform:rotateY(180deg);display:flex;flex-direction:column;padding:10px}
+.face img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.face .cr{position:absolute;right:16px;top:calc(var(--cw) - 40px);font:400 9px var(--mono);color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.face .idx{position:absolute;top:14px;left:16px;font:400 22px/1 var(--disp);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);text-align:center}
+.face .idx small{display:block;font-size:18px}
+.face .nm{font:400 clamp(18px,1.8vw,26px)/1.05 var(--disp);margin:10px 4px 2px}
+.face .hr{font:400 12px var(--mono);color:var(--d2);margin:0 4px}
+.face .su{position:absolute;right:14px;bottom:10px;font-size:22px;line-height:1}
+.red{color:var(--red)}
+.afoot{padding:0 0 32px}
+.afoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.afoot p{color:var(--t2);font-size:15px;max-width:40em}
+.win-note{font:400 13px var(--mono);color:var(--t3)}
+
+/* 3 · mojito */
+.moj{--f:#e2b33c;padding:120px 0;background:color-mix(in oklab,var(--f) 14%,#0d1014);transition:background-color .6s var(--ease)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.mgrid>*{min-width:0}
+.mbox{position:relative;aspect-ratio:1;background:var(--f);color:#14181d;display:flex;flex-direction:column;justify-content:space-between;padding:32px;transition:background-color .6s var(--ease);overflow:hidden}
+.mbox::before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(20,24,29,.25)}
+.mb1{font:400 clamp(56px,8vw,120px)/.9 var(--disp)}
+.mb2{font:400 clamp(40px,6vw,88px)/.9 var(--disp);align-self:flex-end;text-align:right}
+.mb3{font:500 15px var(--mono)}
+.mb2.sw{animation:sw .45s var(--ease)}@keyframes sw{from{opacity:0;transform:translateY(12px)}}
+.mphoto img{width:100%;height:100%;object-fit:cover}
+.mphoto::after{content:"";position:absolute;inset:0;background:var(--f);mix-blend-mode:color;opacity:.55;transition:background-color .6s var(--ease)}
+.mphoto .tag{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(13,16,20,.7);padding:6px 10px;border-radius:6px;font:400 13px var(--mono)}
+.mname{font:400 clamp(48px,6vw,88px)/1 var(--disp);margin:8px 0 8px;transition:color .4s var(--ease)}
+.mname em{font-style:normal;color:var(--f);transition:color .6s var(--ease)}
+.flav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 32px}
+.flav button{height:44px;padding:0 16px 0 12px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.flav button i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.flav button[aria-pressed="true"]{border-color:var(--t1);background:rgba(255,255,255,.1)}
+.clist{border-top:1px solid var(--line)}
+.clist div{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.clist b{font-weight:500}
+.clist span.d{display:block;font-size:14px;color:var(--t3)}
+.clist .f{flex:1}
+.clist .p{font:400 15px var(--mono)}
+.sig{color:var(--f);font:400 12px var(--mono);margin-left:8px;transition:color .6s var(--ease)}
+
+
+.moj{--f:#e2b33c;position:relative;height:440vh;padding:0;background:color-mix(in oklab,var(--f) 16%,#0d1014);transition:background-color .6s var(--ease)}
+.mstick{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center;overflow:hidden}
+.mstick .mgrid{width:100%}
+.mprice{font:400 14px var(--mono);color:var(--t2)}
+.mstage{position:relative;height:min(76vh,680px);perspective:1400px}
+.glass{position:absolute;left:50%;top:52%;height:76%;aspect-ratio:645/900;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.glass img{width:100%;height:100%}
+.tint{position:absolute;inset:0;background:var(--f);-webkit-mask:url(img/verre.webp) center/100% 100% no-repeat;mask:url(img/verre.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;opacity:.62;transition:background-color .6s var(--ease)}
+.mint{position:absolute;left:50%;top:6%;height:56%;width:auto;transform:translateX(-30%) rotate(18deg);z-index:4;opacity:.95;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
+.fruit{position:absolute;left:50%;top:58%;width:34%;will-change:transform,filter,opacity;filter:drop-shadow(0 22px 22px rgba(0,0,0,.45))}
+.fruit img{width:100%;height:auto}
+.cocks{background:color-mix(in oklab,#e2b33c 8%,#0d1014);padding:0 0 104px}
+@media (max-width:860px){.moj{height:400vh}.mstick .mgrid{gap:8px}.mtxt .sub{display:none}.mstage{height:44vh}.mname{font-size:44px}.flav{margin:16px 0}.fruit{width:40%}}
+
+/* light sections */
+.light{background:var(--paper);color:var(--d1)}
+.light .kick{color:var(--d3)}
+.light .sub{color:var(--d2)}
+.sec{padding:104px 0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 32px}
+.tabs button{background:none;border:1px solid var(--dline);border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--d2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.tabs button[aria-selected="true"]{background:var(--d1);border-color:var(--d1);color:var(--paper)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.menu>*{min-width:0}
+.item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--dline)}
+.item .n{font-weight:500}
+.item .d{display:block;font-size:14px;color:var(--d3);font-weight:400}
+.item .fill{flex:1;border-bottom:1px dotted rgba(20,24,29,.25);transform:translateY(-4px);min-width:16px}
+.item .p{font:400 15px var(--mono);white-space:nowrap}
+.panel{animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.note{margin-top:24px;font-size:13px;color:var(--d3)}
+
+/* reservation */
+.resa{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start;margin-top:40px}
+.resa>*{min-width:0}
+form.card2{background:#fbf8f2;border:1px solid var(--dline);border-radius:12px;padding:32px}
+fieldset{border:0;margin-bottom:24px}
+legend,.l{font-size:14px;font-weight:500;margin-bottom:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid rgba(20,24,29,.2);border-radius:8px;font-size:14px;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.chip span small{font-size:16px;line-height:1}
+.chip input:checked+span{background:var(--d1);color:var(--paper);border-color:var(--d1)}
+.chip input:focus-visible+span{outline:2px solid var(--d1);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.row>*{min-width:0}
+input[type=text],input[type=tel],input[type=date],select{width:100%;height:44px;padding:0 12px;border:1px solid rgba(20,24,29,.2);border-radius:8px;background:#fff;font-size:15px}
+.stepper{display:flex;align-items:center;border:1px solid rgba(20,24,29,.2);border-radius:8px;height:44px;background:#fff}
+.stepper button{width:44px;height:42px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--d2)}
+.stepper output{flex:1;text-align:center;font:500 16px var(--mono)}
+.err{color:var(--red);font-size:13px;margin-top:6px;display:none}
+.err.on{display:block}
+.preview{position:sticky;top:96px;background:var(--d1);color:var(--t1);border-radius:12px;padding:24px}
+.preview .k{font:400 12px var(--mono);color:var(--t3);margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.bubble{background:#1f5d55;padding:14px 16px;border-radius:12px 12px 4px 12px;font-size:14px;line-height:1.55;white-space:pre-line;min-height:140px}
+.preview .s{font-size:13px;color:var(--t3);margin-top:16px}
+.done{display:none;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#cfe3dc}
+.done.on{display:flex}
+.done svg{width:32px;height:32px;flex:none}
+.done circle,.done path{stroke-dasharray:140;stroke-dashoffset:140}
+.done.on circle{animation:draw .5s var(--ease) forwards}.done.on path{animation:draw .3s var(--ease) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* venir */
+.venir{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:40px}
+.venir>div{border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+.venir h3{font:400 26px/1.2 var(--disp);margin-bottom:12px}
+.venir p,.venir li{font-size:15px;color:var(--t2)}
+.venir ul{list-style:none}
+.venir li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.venir li.today{color:var(--t1)}
+.venir a.lk{display:inline-block;margin-top:12px;font-weight:500}
+.photo2{grid-row:span 2;padding:0!important;overflow:hidden}
+.photo2 img{width:100%;height:100%;object-fit:cover}
+footer{padding:40px 0 104px;font-size:14px;color:var(--t3);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.seen{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  nav.main{display:none}
+  .bar .btn{margin-left:auto}
+  .logo small{display:none}
+  .win{height:260vh}
+  .wtext{left:20px;right:20px;bottom:10%}
+  .wtext p.l{font-size:16px}
+  h1{font-size:56px}
+  .aces{height:380vh}
+  .table{--cw:min(36vw,24vh)}
+  .ahead{padding-top:24px}
+  .ahead .wrap{flex-direction:column;align-items:start;gap:12px}
+  .astate{text-align:left}
+  .afoot p{font-size:14px}
+  .mgrid,.resa{grid-template-columns:1fr;gap:32px}
+  .moj{padding:80px 0}
+  .menu{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  form.card2{padding:20px}
+  .preview{position:static}
+  .venir{grid-template-columns:1fr}
+  .photo2{height:280px}
+  .sec{padding:72px 0}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,16,20,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+  .win,.aces{height:auto}.wstick,.astick{position:relative;height:auto;min-height:100vh}
+  .wtext{opacity:1}.rv{opacity:1;transform:none}.done circle,.done path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Démo réalisée par Nandi Stephen pour Le Carré. Ce n'est pas le site officiel.</div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Le Carré, accueil"><i></i>le carré<small id="nightTag"></small></a>
+    <nav class="main" aria-label="Navigation">
+      <a href="#as">Le carré d'as</a>
+      <a href="#mojito">Cocktails</a>
+      <a href="#carte">La carte</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="btn w sm" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="win" id="fenetre" aria-label="Ici, tout est carré">
+  <div class="wstick">
+    <div class="scene" id="scene"><img id="mer" src="img/mer.jpg" width="2000" height="1600" alt="Coucher de soleil sur la mer à Dakar, des pirogues sur l'horizon"></div>
+    <div class="wlabel" id="wlabel"><b>le carré</b>Corniche des Almadies · Dakar</div>
+    <div class="wtext" id="wtext">
+      <div class="st"><span class="dot" id="dot"></span><span id="status">…</span></div>
+      <h1 id="h1"><span>Ici, tout</span><span>est carré.</span></h1>
+      <p class="l" id="lead">Restaurant et bar à cocktails face à l'Atlantique, sur la Corniche des Almadies. Du brunch du week-end au dernier verre, à 4h.</p>
+      <div class="acts"><a class="btn w" href="#reserver">Réserver une table</a><a class="btn g" href="#as">Voir le carré d'as</a></div>
+    </div>
+    <div class="whint" id="whint">Faites défiler, la fenêtre s'ouvre</div>
+  </div>
+</section>
+
+<section class="aces" id="as" aria-label="Le carré d'as">
+  <div class="astick">
+    <div class="ahead"><div class="wrap">
+      <div><div class="kick">Une main, quatre moments</div><h2>Le carré d'as</h2></div>
+      <div class="astate" aria-live="polite"><b id="aCount">0 / 4</b><span id="aTxt">Faites défiler pour distribuer</span></div>
+    </div></div>
+    <div class="table" id="table">
+      <div class="deck" id="deck"><i style="transform:translate(4px,4px)"></i><i style="transform:translate(2px,2px)"></i><i></i></div>
+    </div>
+    <div class="afoot"><div class="wrap">
+      <p>Déjeuner, coucher de soleil, dîner, chicha : au Carré, les quatre sont gagnants. Touchez une carte pour réserver ce moment.</p>
+      <span class="win-note" id="winNote"></span>
+    </div></div>
+  </div>
+</section>
+
+<section class="moj" id="mojito">
+  <div class="mstick">
+    <div class="wrap mgrid">
+      <div class="mtxt">
+        <div class="kick">Le mojito au choix</div>
+        <p class="mname" aria-live="polite">Mojito <em id="fname">passion</em></p>
+        <p class="sub">Cinq fruits, un seul verre. Faites défiler : le fruit qui passe devant parfume le cocktail.</p>
+        <div class="flav" id="flav" role="group" aria-label="Parfum du mojito"></div>
+        <p class="mprice num">5 000 F · sans alcool en virgin mojito, même prix</p>
+      </div>
+      <div class="mstage" id="mstage" aria-hidden="true">
+        <img class="mint" src="img/menthe.webp" alt="" width="286" height="692">
+        <div class="glass"><img src="img/verre.webp" alt="" width="645" height="900"><span class="tint"></span></div>
+        <div id="orbit"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cocks">
+  <div class="wrap">
+    <div class="clist rv">
+      <div><span class="f"><b>Le Carré</b><span class="sig">porte notre nom</span><span class="d">Gin, liqueur de coco, liqueur de banane, sirop de fraise</span></span><span class="p">6 000</span></div>
+      <div><span class="f"><b>Black Magic</b><span class="d">Vodka, liqueur de café, jus d'orange, purée de passion</span></span><span class="p">6 000</span></div>
+      <div><span class="f"><b>Almadies</b><span class="d">Sans alcool · litchi, curaçao bleu, citron, eau pétillante</span></span><span class="p">5 000</span></div>
+      <div><span class="f"><b>Tress Lova</b><span class="d">Sans alcool · mangue, fraise, citron, menthe</span></span><span class="p">5 000</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="carte">
+  <div class="wrap">
+    <div class="kick">Cuisine internationale et sénégalaise</div>
+    <h2>La carte</h2>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Catégories"></div>
+    <div id="menu"></div>
+    <p class="note">Carte indicative relevée sur SénéGuide, prix en FCFA. Le restaurant confirme les prix et la carte du jour.</p>
+  </div>
+</section>
+
+<section class="sec light" id="reserver" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="kick">Réservation</div>
+    <h2>Votre table, carrée</h2>
+    <p class="sub">Choisissez votre as, la date et la place. Le message part sur WhatsApp, l'équipe confirme.</p>
+    <div class="resa">
+      <form class="card2" id="form" novalidate>
+        <fieldset><legend>Quel moment ?</legend><div class="chips" id="mchips"></div></fieldset>
+        <div class="row">
+          <div><label class="l" for="date">Date</label><input type="date" id="date" required><div class="err" id="eDate">Choisissez une date à venir.</div></div>
+          <div><label class="l" for="heure">Heure</label><select id="heure"></select></div>
+        </div>
+        <div class="row">
+          <div><span class="l">Nombre de personnes</span><div class="stepper"><button type="button" id="minus" aria-label="Moins">−</button><output id="pers" aria-live="polite">2</output><button type="button" id="plus" aria-label="Plus">+</button></div></div>
+          <div><label class="l" for="place">Où ?</label><select id="place"><option>Terrasse vue mer</option><option>Salon intérieur</option><option>Peu importe</option></select></div>
+        </div>
+        <div class="row">
+          <div><label class="l" for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"><div class="err" id="eNom">Indiquez votre nom.</div></div>
+          <div><label class="l" for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="77 000 00 00"></div>
+        </div>
+        <div style="margin-bottom:24px"><label class="l" for="occ">Une occasion ? (facultatif)</label><input type="text" id="occ" placeholder="Anniversaire, afterwork, demande en mariage…"></div>
+        <button class="btn r" type="submit" style="width:100%">Envoyer la demande sur WhatsApp</button>
+      </form>
+      <aside class="preview" aria-live="polite">
+        <div class="k"><span>Aperçu du message</span><span>WhatsApp · 33 823 33 26</span></div>
+        <div class="bubble" id="bubble"></div>
+        <div class="done" id="done"><svg viewBox="0 0 48 48" fill="none" stroke="#8fd1b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-14"/></svg><span>C'est carré. Dans le vrai site, WhatsApp s'ouvre avec ce message, adressé au Carré.</span></div>
+        <p class="s">Pas d'appel, pas d'attente au téléphone. Le restaurant reçoit tout d'un coup.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="venir">
+  <div class="wrap">
+    <div class="kick">Venir</div>
+    <h2>Face à l'océan</h2>
+    <div class="venir">
+      <div class="photo2 rv"><img src="img/terrasse.jpg" width="900" height="900" alt="La terrasse du Carré, banquettes blanches et coussins turquoise" loading="lazy"></div>
+      <div class="rv"><h3>Adresse</h3><p>Corniche des Almadies, derrière le stade de football, Dakar</p><a class="lk" href="https://www.google.com/maps/search/?api=1&query=Restaurant+Le+Carr%C3%A9+Corniche+des+Almadies+Dakar" target="_blank" rel="noopener">Itinéraire →</a></div>
+      <div class="rv"><h3>Contact</h3><p><a href="tel:+221338233326" class="num">+221 33 823 33 26</a></p><p style="margin-top:8px"><a href="https://www.instagram.com/lecarre.dkr.officiel/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/lecarre.dakar" target="_blank" rel="noopener">Facebook</a></p></div>
+      <div class="rv" style="grid-column:span 2"><h3>Horaires</h3><ul id="hours"></ul><p style="font-size:13px;color:var(--t3);margin-top:8px">Horaires relevés sur l'Instagram du restaurant.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Le Carré · Corniche des Almadies, Dakar</span><span>Démo par Nandi Stephen · nandi-stephen.netlify.app</span></div></footer>
+<div class="mbar" id="mbar"><a class="btn g" href="tel:+221338233326">Appeler</a><a class="btn w" href="#reserver">Réserver</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const now=()=>{const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000);}; // Dakar = UTC+0
+const closeAt=d=>(d>=1&&d<=4)?3:4; // Instagram: lun–jeu 11h–3h, week-end 11h–4h
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sun(date){const lat=14.745*Math.PI/180,lon=-17.51;const N=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(date.getFullYear(),0,0))/864e5);const g=2*Math.PI/365*(N-1);
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI;return{rise:720-4*(lon+ha)-eq,set:720-4*(lon-ha)-eq};}
+const T0=now(),S=sun(T0),mins=T0.getHours()*60+T0.getMinutes(),day=T0.getDay();
+const NIGHT=mins>=23*60||mins<6*60;
+// status
+let open=false,ch=0;if(mins>=660){open=true;ch=closeAt(day);}else{const pd=(day+6)%7;if(mins<closeAt(pd)*60){open=true;ch=closeAt(pd);}}
+$('#dot').className='dot'+(open?'':' off');$('#status').textContent=(open?'Ouvert · ferme à 0'+ch+':00':'Fermé · ouvre à 11:00')+' · coucher du soleil '+fmt(S.set);
+if(NIGHT){$('#nightTag').textContent='de nuit';$('#h1').innerHTML='<span>La nuit aussi,</span><span>tout est carré.</span>';$('#lead').textContent="Cocktails maison, musique et chicha face à l'océan, jusqu'à 4h. Le Carré de nuit vous attend sur la Corniche des Almadies.";}
+
+/* ---------- 1 · la fenêtre : la vraie mer dans un carré qui s'ouvre ---------- */
+const scene=$('#scene'),mer=$('#mer');if(NIGHT){mer.src='img/mer-nuit.jpg';mer.alt='La mer à Dakar à la nuit tombante';}
+let W=0,H=0;const size=()=>{W=scene.clientWidth;H=scene.clientHeight;};size();addEventListener('resize',size);
+const win=$('#fenetre'),wtext=$('#wtext'),wlabel=$('#wlabel'),whint=$('#whint');
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function prog(el){const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,el.offsetHeight-innerHeight),0,1);}
+function winFrame(t){
+  const p=RM?1:prog(win),o=ease(seg(p,.05,.62));
+  const s0=Math.min(W,H)*.22,s=s0+(Math.hypot(W,H)-s0)*o;const ti=Math.max(0,(H-s)/2),li=Math.max(0,(W-s)/2);
+  scene.style.clipPath=`inset(${ti}px ${li}px ${ti}px ${li}px)`;
+  mer.style.transform=`scale(${1.35-.35*o})`;
+  wlabel.style.opacity=1-seg(p,.04,.2);wlabel.style.transform=`translate(-50%,calc(-50% + ${s0/2+56}px))`;
+  const to=seg(p,.5,.75);wtext.style.opacity=to;wtext.style.transform=`translateY(${(1-to)*24}px)`;whint.style.opacity=1-seg(p,0,.06);
+}
+/* ---------- 2 · le carré d'as ---------- */
+const ACES=[
+ {id:'dej',nm:'Le déjeuner',hr:'Poisson, yassa, plat du jour',su:'♦',red:1,img:'a-dejeuner',slots:['12:00','12:30','13:00','13:30','14:00','14:30']},
+ {id:'sun',nm:'Le coucher de soleil',hr:'Ce soir '+fmt(S.set),su:'♥',red:1,img:'a-sunset',slots:'sun'},
+ {id:'diner',nm:'Le dîner',hr:'Grillades au feu de bois',su:'♣',img:'a-diner',slots:['19:30','20:00','20:30','21:00','21:30','22:00']},
+ {id:'nuit',nm:'La chicha',hr:"Jusqu'à 04:00",su:'♠',img:'a-chicha',slots:['22:30','23:00','23:30','00:00','00:30']}
+];
+const table=$('#table');const cards=ACES.map((a,i)=>{const c=document.createElement('div');c.className='card';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Réserver : '+a.nm);
+ c.innerHTML=`<div class="back"></div><div class="face"><img src="img/${a.img}.jpg" alt="" width="800" height="800"><div class="idx">A<small class="${a.red?'red':''}">${a.su}</small></div><div class="nm">${a.nm}</div><div class="hr">${a.hr}</div><div class="su ${a.red?'red':''}">${a.su}</div></div>`;
+ c.onclick=c.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault&&e.preventDefault();state.m=a.id;renderChips();fillSlots();preview();window.scrollTo({top:$('#reserver').offsetTop-64,behavior:RM?'auto':'smooth'});};
+ table.appendChild(c);return c;});
+const aces=$('#as');
+function acesFrame(){
+  const p=RM?1:prog(aces);const tw=table.clientWidth,th=table.clientHeight;const cw=cards[0].offsetWidth,chh=cards[0].offsetHeight;
+  const mob=innerWidth<=860;let shown=0;
+  cards.forEach((c,i)=>{const a0=.06+i*.18,deal=ease(seg(p,a0,a0+.1)),flip=ease(seg(p,a0+.08,a0+.16));if(flip>.5)shown++;
+    let tx,ty,rz;
+    if(mob){const col=i%2,row=Math.floor(i/2);tx=(col?.5:-.5)*(cw+14);ty=row*(chh+14)+8;rz=(col?3:-3);}
+    else{tx=(i-1.5)*(cw+24);ty=th*.5-chh*.5-th*.06;rz=[-6,-2,2,6][i];}
+    const lift=Math.sin(deal*Math.PI)*-60;
+    c.style.transform=`translate(${tx*deal}px,${ty*deal+lift}px) rotateZ(${rz*deal}deg) rotateY(${flip*180}deg) scale(${.9+.1*deal})`;
+    c.style.zIndex=deal>0?10+i:1;c.style.pointerEvents=flip>.9?'auto':'none';});
+  $('#aCount').textContent=shown+' / 4';
+  $('#aTxt').textContent=shown===4?'Carré d’as. La main gagnante.':(shown?'Encore '+(4-shown)+' à retourner':'Faites défiler pour distribuer');
+  $('#deck').style.opacity=1-seg(p,.66,.76);
+}
+/* ---------- boucle ---------- */
+
+
+/* ---------- 3 · mojito : les fruits tournent autour du verre ---------- */
+const FL=[['passion','#e2b33c','passion'],['litchi','#e7a0b6','litchi'],['mangue','#f0923a','mangue'],['pêche','#f3a27e','peche'],['fraise','#d6404b','fraise']];
+const orbit=$('#orbit'),mojSec=$('#mojito');
+const fr=FL.map(f=>{const d=document.createElement('div');d.className='fruit';d.innerHTML=`<img src="img/${f[2]}.webp" alt="">`;orbit.appendChild(d);return d;});
+$('#flav').innerHTML=FL.map((f,i)=>`<button type="button" style="--c:${f[1]}" aria-pressed="${i===0}" data-i="${i}"><i></i>${f[0]}</button>`).join('');
+let curF=-1;
+function setFlavor(i){if(i===curF)return;curF=i;const f=FL[i];mojSec.style.setProperty('--f',f[1]);$('#fname').textContent=f[0];
+ document.querySelectorAll('#flav button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));}
+document.querySelectorAll('#flav button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const tot=mojSec.offsetHeight-innerHeight;window.scrollTo({top:mojSec.offsetTop+tot*((i+.5)/5)-0,behavior:RM?'auto':'smooth'});setFlavor(i);});
+function mojFrame(){
+ const p=RM?.1:prog(mojSec);const pos=p*4.6;const idx=Math.max(0,Math.min(4,Math.round(pos-.3)));setFlavor(idx);
+ const st=$('#mstage');const Rx=st.clientWidth*.42,Ry=st.clientHeight*.16;
+ fr.forEach((d,i)=>{const th=Math.PI/2+(i-pos+.3)*(2*Math.PI/5);const z=Math.sin(th);const x=Math.cos(th)*Rx,y=z*Ry;
+  const sc=.5+.55*(z+1)/2;const front=z>.92;
+  d.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${sc}) rotate(${(i*47+p*90)%360-30}deg)`;
+  d.style.zIndex=z>0?10:2;d.style.opacity=.35+.65*(z+1)/2;d.style.filter=`drop-shadow(0 22px 22px rgba(0,0,0,.45)) blur(${Math.max(0,(-z))*2.5}px)`;});
+}
+let vis1=true,vis2=true,vis3=true;new IntersectionObserver(([e])=>vis1=e.isIntersecting).observe(win);new IntersectionObserver(([e])=>vis2=e.isIntersecting).observe(aces);new IntersectionObserver(([e])=>vis3=e.isIntersecting).observe(mojSec);
+function loop(t){if(vis1)winFrame(t);if(vis2)acesFrame();if(vis3)mojFrame();requestAnimationFrame(loop);}
+winFrame(performance.now());acesFrame();mojFrame();requestAnimationFrame(loop);
+/* ---------- carte ---------- */
+const MENU=[
+ ["À grignoter",[["Pastels de viande","",5500],["Assiette de nems","",6000],["Beignets de crevettes","",6500]]],
+ ["Entrées et salades",[["Salade fraîcheur","Thon, pommes de terre, carotte, tomate, concombre, pamplemousse",7000],["Calamars sautés au poivre vert","",7500],["Salade exotique","Crevettes, ananas, melon, pamplemousse",7500]]],
+ ["Plats sénégalais",[["Plat du jour","",6000],["Yassa poulet","",6500],["Yassa poisson","",7000]]],
+ ["Mer et feu de bois",[["Linguine crevettes","",7500],["Brochettes de gambas sauce maquis","",13000],["Gambas sautées sauce provençale","",13500],["Demi poulet grillé ail et citron","",9500],["Brochettes de poulet au gingembre","",9500],["Nuggets de pilon de poulet","",9500]]],
+ ["Burgers",[["Cheese burger","",6500],["Double cheese","",7000],["Chicken burger pané","",7500]]],
+ ["Douceurs",[["Crêpe nature","",4500],["Coupe de glace maison","4 boules",5000],["Salade de fruits frais","",5500]]],
+ ["Jus et softs",[["Bissap, bouye ou gingembre","Jus locaux",2000],["Orange ou citron pressé","",3000],["Coca-Cola, Sprite, Fanta","",2000],["Expresso","",2000]]]
+];
+let tab=0;const F=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+function renderTabs(){$('#tabs').innerHTML=MENU.map((c,i)=>`<button role="tab" type="button" aria-selected="${i===tab}" data-t="${i}">${c[0]}</button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;renderTabs();});
+ const it=MENU[tab][1].map(([n,d,p])=>`<div class="item"><span class="n">${n}${d?`<span class="d">${d}</span>`:''}</span><span class="fill"></span><span class="p">${F(p)}</span></div>`);const h=Math.ceil(it.length/2);
+ $('#menu').innerHTML=`<div class="menu panel" role="tabpanel"><div>${it.slice(0,h).join('')}</div><div>${it.slice(h).join('')}</div></div>`;}
+renderTabs();
+
+/* ---------- réservation ---------- */
+const state={m:NIGHT?'nuit':'sun',p:2};
+function renderChips(){$('#mchips').innerHTML=ACES.map(a=>`<label class="chip"><input type="radio" name="m" value="${a.id}" ${state.m===a.id?'checked':''}><span>${a.nm} <small class="${a.red?'red':''}">${a.su}</small></span></label>`).join('');
+ document.querySelectorAll('#mchips input').forEach(i=>i.onchange=()=>{state.m=i.value;fillSlots();preview();});}
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function fillSlots(){const a=ACES.find(x=>x.id===state.m);let s=a.slots;if(s==='sun'){const b=Math.floor((S.set-60)/30)*30;s=[0,1,2,3].map(k=>fmt(b+k*30));}
+ const sel=$('#heure'),pv=sel.value;sel.innerHTML=s.map(v=>`<option>${v}</option>`).join('');if(s.includes(pv))sel.value=pv;
+ const di=$('#date');if(a.we&&di.value){const dt=new Date(di.value+'T12:00:00');if(dt.getDay()!==0&&dt.getDay()!==6){while(dt.getDay()!==6)dt.setDate(dt.getDate()+1);di.value=iso(dt);}}}
+function preview(){$('#done').classList.remove('on');const a=ACES.find(x=>x.id===state.m);const dv=$('#date').value;
+ const d=dv?new Date(dv+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'…';
+ const o=$('#occ').value.trim(),t=$('#tel').value.trim();
+ $('#bubble').textContent=`Bonjour Le Carré,\nje souhaite réserver pour ${a.nm.toLowerCase()} ${a.su}\n\nDate : ${d}\nHeure : ${$('#heure').value}\nPersonnes : ${state.p}\nPlace : ${$('#place').value}${o?'\nOccasion : '+o:''}\n\nNom : ${$('#nom').value.trim()||'…'}${t?'\nTél : '+t:''}\nMerci !`;}
+$('#date').min=iso(T0);$('#date').value=iso(T0);
+$('#minus').onclick=()=>{state.p=Math.max(1,state.p-1);$('#pers').textContent=state.p;preview();};
+$('#plus').onclick=()=>{state.p=Math.min(30,state.p+1);$('#pers').textContent=state.p;preview();};
+['date','heure','place','nom','tel','occ'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='date')fillSlots();preview();}));
+$('#form').onsubmit=e=>{e.preventDefault();const dv=$('#date').value,bad=!dv||dv<iso(T0),nb=!$('#nom').value.trim();
+ $('#eDate').classList.toggle('on',bad);$('#eNom').classList.toggle('on',nb);if(bad||nb){(bad?$('#date'):$('#nom')).focus();return;}
+ const dn=$('#done');dn.classList.remove('on');void dn.offsetWidth;dn.classList.add('on');};
+renderChips();fillSlots();preview();
+
+/* ---------- horaires ---------- */
+const DN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===day?'today':''}"><span>${DN[i]}</span><span class="num">11:00 – 0${closeAt(i)}:00</span></li>`).join('');
+
+/* ---------- divers ---------- */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');rv.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>rv.observe(e));
+const mbar=$('#mbar');let past=false,inForm=false;
+new IntersectionObserver(([e])=>{past=!e.isIntersecting;mbar.classList.toggle('on',past&&!inForm);}).observe(win);
+new IntersectionObserver(([e])=>{inForm=e.isIntersecting;mbar.classList.toggle('on',past&&!inForm);},{threshold:.1}).observe($('#reserver'));
+})();
+</script>
+</body>
+</html>
